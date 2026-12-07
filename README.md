@@ -1,8 +1,8 @@
 # War Thunder Extractor
+Developed by: [Thatz](https://forum.warthunder.com/u/Thatz) (WT Forum Profile)
 
-Extract the original post from a War Thunder forum topic and save it to your computer, with optional image downloads.
+Extracts a post from the WarThunder Forums and saves the content and Images to your computer.
 
-[![Latest Release](https://img.shields.io/github/v/release/ThatzOriginal/WarThunderExtractor?display_name=tag)](https://github.com/ThatzOriginal/WarThunderExtractor/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **[Download the latest Windows app](https://github.com/ThatzOriginal/WarThunderExtractor/releases/latest)**
@@ -21,6 +21,8 @@ Extract the original post from a War Thunder forum topic and save it to your com
 3. Paste a War Thunder forum topic URL and choose an output folder. Each extraction is saved in its own subfolder named after the topic.
 4. Choose whether to download images in **Settings**, then select **Extract**.
 
+> **URL tip:** The app always extracts the topic's original post (post #1). A trailing reply number in a topic URL is not needed.
+
 Windows-invalid characters in titles are replaced with underscores. If you extract the same topic more than once, the app adds a number to the next folder name, such as `Topic Title (2)`.
 
 ## Output files
@@ -35,6 +37,10 @@ The selected output folder contains one subfolder per extraction:
     ├── post_debug.html  Original post HTML
     └── images/          Downloaded images (if enabled)
 ```
+
+## Issues
+Feel free to report issues here or on the [WT CAN Research Community Discord](https://discord.gg/YbkXDD8S3E)
+
 
 ## Run from source
 
