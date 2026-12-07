@@ -18,20 +18,22 @@ Extract the original post from a War Thunder forum topic and save it to your com
 
 1. Download `WarThunderExtractor.exe` from [Releases](https://github.com/ThatzOriginal/WarThunderExtractor/releases/latest).
 2. Run the app. No separate Python installation is needed.
-3. Paste a War Thunder forum topic URL and choose an output folder.
+3. Paste a War Thunder forum topic URL and choose an output folder. Each extraction is saved in its own subfolder named after the topic.
 4. Choose whether to download images in **Settings**, then select **Extract**.
 
-> **Note:** When image downloading is enabled, the app clears the output folder's existing `images` subfolder before downloading.
+Windows-invalid characters in titles are replaced with underscores. If you extract the same topic more than once, the app adds a number to the next folder name, such as `Topic Title (2)`.
 
 ## Output files
 
-The selected output folder contains:
+The selected output folder contains one subfolder per extraction:
 
 ```text
-title.txt        Topic title
-post.txt         Original post converted to readable text
-post_debug.html  Original post HTML
-images/          Downloaded images (if enabled)
+<selected output folder>/
+└── <topic title>/
+    ├── title.txt        Topic title
+    ├── post.txt         Original post converted to readable text
+    ├── post_debug.html  Original post HTML
+    └── images/          Downloaded images (if enabled)
 ```
 
 ## Run from source

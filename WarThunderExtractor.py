@@ -543,6 +543,35 @@ def clean_post_text(post_html, base_url):
     return "\n".join(lines).strip()
 
 
+def create_unique_title_folder(parent_folder, title):
+    """Create a unique, Windows-safe folder based on the topic title."""
+    parent_folder = Path(parent_folder)
+    parent_folder.mkdir(parents=True, exist_ok=True)
+
+    folder_name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", str(title))
+    folder_name = folder_name.strip(" .") or "War Thunder Forum Post"
+    if re.match(
+        r"^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)",
+        folder_name,
+        flags=re.IGNORECASE,
+    ):
+        folder_name = f"_{folder_name}"
+    folder_name = folder_name[:150].rstrip(" .")
+
+    suffix = 1
+    while True:
+        candidate_name = (
+            folder_name if suffix == 1 else f"{folder_name} ({suffix})"
+        )
+        candidate_folder = parent_folder / candidate_name
+        try:
+            candidate_folder.mkdir()
+        except FileExistsError:
+            suffix += 1
+        else:
+            return candidate_folder
+
+
 def extract_topic(topic_url, output_folder, download_images_enabled=True,
                   logger=None, progress=None):
     """Run the extraction. This function is independent of the GUI."""
@@ -566,12 +595,7 @@ def extract_topic(topic_url, output_folder, download_images_enabled=True,
     base_url = f"{parsed_topic.scheme}://{parsed_topic.netloc}"
     api_url = f"{BASE_FORUM_URL}/t/{topic_id}.json"
 
-    output_folder = Path(output_folder)
-    images_folder = output_folder / "images"
-    output_folder.mkdir(parents=True, exist_ok=True)
-
-    if download_images_enabled:
-        clear_images_folder(images_folder, logger)
+    output_parent = Path(output_folder)
 
     session = requests.Session()
     session.headers.update(HEADERS)
@@ -601,6 +625,11 @@ def extract_topic(topic_url, output_folder, download_images_enabled=True,
     )
     post_html = original_post.get("cooked", "")
     title = data.get("title", "War Thunder Forum Post")
+    output_folder = create_unique_title_folder(output_parent, title)
+    images_folder = output_folder / "images"
+
+    if download_images_enabled:
+        clear_images_folder(images_folder, logger)
 
     log_message(f"Title: {title}", logger)
     debug_file = output_folder / "post_debug.html"
@@ -872,7 +901,7 @@ class WarThunderExtractorApp:
 
     def extraction_worker(self, topic_url, output_folder, download_images_enabled):
         try:
-            extract_topic(
+            result_folder = extract_topic(
                 topic_url,
                 output_folder,
                 download_images_enabled=download_images_enabled,
@@ -881,7 +910,7 @@ class WarThunderExtractorApp:
                     ("progress", status, value)
                 ),
             )
-            self.events.put(("finished", True, str(output_folder)))
+            self.events.put(("finished", True, str(result_folder)))
         except Exception as error:
             self.events.put(("log", f"ERROR: {error}"))
             self.events.put(("finished", False, str(error)))
