@@ -2,7 +2,7 @@
 
 Extract the original post from a War Thunder forum topic and save it to your computer, with optional image downloads.
 
-[![Latest Release](https://img.shields.io/github/v/release/ThatzOriginal/WarThunderExtractor?display_name=tag)](https://github.com/ThatzOriginal/WarThunderExtractor/releases)
+[![Latest Release](https://img.shields.io/github/v/release/ThatzOriginal/WarThunderExtractor?display_name=tag)](https://github.com/ThatzOriginal/WarThunderExtractor/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **[Download the latest Windows app](https://github.com/ThatzOriginal/WarThunderExtractor/releases/latest)**
