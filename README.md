@@ -18,7 +18,7 @@ Extracts a post from the WarThunder Forums and saves the content and Images to y
 
 1. Download `WarThunderExtractor.exe` from [Releases](https://github.com/ThatzOriginal/WarThunderExtractor/releases/latest).
 2. Run the app. No separate Python installation is needed.
-3. Paste a War Thunder forum topic URL and choose an output folder. (Make sure to pay attention to the url and not include /# as then you will get the comment instead)
+3. Paste a War Thunder forum topic URL and choose an output folder. (Make sure to pay attention to the url and not include second set of /# as then you will get the comment instead) Example https://forum.warthunder.com/t/rules-guidelines-tips-for-creating-suggestions-check-before-creating-a-new-suggestion/411/10 do not include the <ins> /10 </ins>
 4. Choose whether to download images in **Settings**, then select **Extract**.
 
 > **Note:** When image downloading is enabled, the app clears the output folder's existing `images` subfolder before downloading.
