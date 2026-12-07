@@ -34,7 +34,7 @@ from io import BytesIO
 
 
 APP_NAME = "War Thunder Extractor"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 BASE_FORUM_URL = "https://forum.warthunder.com"
 DEFAULT_OUTPUT_FOLDER = Path.cwd() / "WarThunder_Export"
 
