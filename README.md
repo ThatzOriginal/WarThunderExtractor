@@ -1,5 +1,5 @@
 # War Thunder Extractor
-Developed by: [Thatz](https://forum.warthunder.com/u/Thatz) (WT Forum Profile)
+Developed by: [Thatz](https://forum.warthunder.com/u/Thatz/summary) (WT Forum Profile)
 
 Extracts a post from the WarThunder Forums and saves the content and Images to your computer.
 
